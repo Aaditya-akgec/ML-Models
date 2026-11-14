@@ -170,35 +170,35 @@ print(accuracy_score(y_test,y_pred_percep))
 print(classification_report(y_test,y_pred_percep))
 
 # artificial neural network (optional dependency)
-# try:
-#     from tensorflow.keras.models import Sequential
-#     from tensorflow.keras.layers import Dense
-#     from tensorflow.keras.utils import to_categorical
-# except ImportError:
-#     print("Skipping the neural-network model: TensorFlow is not installed.")
-# else:
-#     class_count = len(le.classes_)
-#     y_train_cat = to_categorical(y_train, num_classes=class_count)
-#     y_test_cat = to_categorical(y_test, num_classes=class_count)
+try:
+    from tensorflow.keras.models import Sequential
+    from tensorflow.keras.layers import Dense
+    from tensorflow.keras.utils import to_categorical
+except ImportError:
+    print("Skipping the neural-network model: TensorFlow is not installed.")
+else:
+    class_count = len(le.classes_)
+    y_train_cat = to_categorical(y_train, num_classes=class_count)
+    y_test_cat = to_categorical(y_test, num_classes=class_count)
 
-#     model = Sequential([
-#         Dense(32, input_shape=(X_train_scaled.shape[1],), activation="relu"),
-#         Dense(8, activation="relu"),
-#         Dense(class_count, activation="softmax"),
-#     ])
-#     model.compile(
-#         optimizer="adam",
-#         loss="categorical_crossentropy",
-#         metrics=["accuracy"],
-#     )
+    model = Sequential([
+        Dense(32, input_shape=(X_train_scaled.shape[1],), activation="relu"),
+        Dense(8, activation="relu"),
+        Dense(class_count, activation="softmax"),
+    ])
+    model.compile(
+        optimizer="adam",
+        loss="categorical_crossentropy",
+        metrics=["accuracy"],
+    )
 
-#     model.fit(
-#         X_train_scaled,
-#         y_train_cat,
-#         epochs=100,
-#         batch_size=8,
-#         validation_split=0.2,
-#         verbose=1,
-#     )
-#     acc_ann = model.evaluate(X_test_scaled, y_test_cat, verbose=0)[1]
-#     print(acc_ann)
+    model.fit(
+        X_train_scaled,
+        y_train_cat,
+        epochs=100,
+        batch_size=8,
+        validation_split=0.2,
+        verbose=1,
+    )
+    acc_ann = model.evaluate(X_test_scaled, y_test_cat, verbose=0)[1]
+    print(acc_ann)
