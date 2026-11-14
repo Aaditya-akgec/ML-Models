@@ -93,3 +93,26 @@ acc = accuracy_score(y_test,y_pred)
 print(acc)
 
 #boosting--
+from sklearn.ensemble import AdaBoostClassifier, GradientBoostingClassifier
+from xgboost import XGBClassifier
+ada_model = AdaBoostClassifier(n_estimators=100, random_state=42)
+ada_model.fit(X_train,y_train)
+y_pred = ada_model.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+print(accuracy)
+
+#gradientboost--
+gb_model = GradientBoostingClassifier(n_estimators=100, learning_rate=0.1, random_state=42)
+gb_model.fit(X_train,y_train)
+y_pred = gb_model.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+print(accuracy)
+     
+#xgboost
+xgb_model = XGBClassifier(n_estimators=100, learning_rate=0.1, max_depth=3, use_label_encoder=False, eval_metric='mlogloss', random_state=42)
+xgb_model.fit(X_train, le.transform(y_train))
+y_pred = xgb_model.predict(X_test)
+accuracy = accuracy_score(le.transform(y_test), y_pred)
+print(accuracy)
+
+     
